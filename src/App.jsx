@@ -44,7 +44,7 @@ export default function App() {
     >
       <div
         style={{ maxWidth: 620, margin: '0 auto', width: '100%' }}
-        className="px-5 flex flex-col"
+        className="px-4 flex flex-col"
       >
         <Header darkMode={darkMode} setDarkMode={setDarkMode} />
 

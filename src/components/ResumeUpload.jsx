@@ -415,54 +415,51 @@ export default function ResumeUpload({ onExtracted, darkMode }) {
         background: cardBg,
         border: `1px solid ${cardBorder}`,
         borderRadius: 16,
-        padding: '22px 28px',
+        padding: 'clamp(16px,4vw,22px) clamp(16px,5vw,28px)',
       }}>
 
         {/* ── IDLE ── */}
         {status === 'idle' && (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}>
-            <div style={{ flex: 1, minWidth: 200 }}>
-              <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: titleColor, lineHeight: 1.3 }}>
-                Upload your resume
-              </p>
-              <p style={{ fontSize: '0.8125rem', color: mutedColor, marginTop: 4, lineHeight: 1.5 }}>
-                Instantly auto-fills all fields — reads PDF &amp; TXT, no API, completely free.
-              </p>
+          <>
+            <style>{`.upload-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; } .upload-btn { width: auto; } @media(max-width:480px){ .upload-row { flex-direction: column; align-items: flex-start; } .upload-btn { width: 100%; justify-content: center; } }`}</style>
+            <div className="upload-row">
+              <div style={{ flex: 1, minWidth: 180 }}>
+                <p style={{ fontSize: '0.9375rem', fontWeight: 700, color: titleColor, lineHeight: 1.3 }}>
+                  Upload your resume
+                </p>
+                <p style={{ fontSize: '0.8125rem', color: mutedColor, marginTop: 4, lineHeight: 1.5 }}>
+                  Instantly auto-fills all fields — reads PDF &amp; TXT, no API, completely free.
+                </p>
+              </div>
+              <div style={{ flexShrink: 0, width: '100%', maxWidth: 200 }}>
+                <button
+                  className="upload-btn"
+                  onClick={() => fileInputRef.current?.click()}
+                  onMouseEnter={() => setUploadHovered(true)}
+                  onMouseLeave={() => setUploadHovered(false)}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                    padding: '11px 20px', borderRadius: 12, width: '100%',
+                    fontSize: '0.8125rem', fontWeight: 600,
+                    color: uploadHovered ? '#a5b4fc' : '#818cf8',
+                    background: uploadHovered
+                      ? darkMode ? 'rgba(99,102,241,0.1)' : '#eef2ff'
+                      : 'transparent',
+                    border: `1.5px dashed ${uploadHovered ? '#6366f1' : 'rgba(99,102,241,0.35)'}`,
+                    cursor: 'pointer', transition: 'all 150ms ease', whiteSpace: 'nowrap',
+                  }}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  Choose PDF or TXT
+                </button>
+                <input ref={fileInputRef} type="file" accept=".pdf,.txt" onChange={handleFileChange} style={{ display: 'none' }} aria-label="Upload resume file" />
+              </div>
             </div>
-            <div style={{ flexShrink: 0 }}>
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                onMouseEnter={() => setUploadHovered(true)}
-                onMouseLeave={() => setUploadHovered(false)}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 8,
-                  padding: '11px 20px', borderRadius: 12,
-                  fontSize: '0.8125rem', fontWeight: 600,
-                  color: uploadHovered ? '#a5b4fc' : '#818cf8',
-                  background: uploadHovered
-                    ? darkMode ? 'rgba(99,102,241,0.1)' : '#eef2ff'
-                    : 'transparent',
-                  border: `1.5px dashed ${uploadHovered ? '#6366f1' : 'rgba(99,102,241,0.35)'}`,
-                  cursor: 'pointer', transition: 'all 150ms ease', whiteSpace: 'nowrap',
-                }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="17 8 12 3 7 8"/>
-                  <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-                Choose PDF or TXT
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf,.txt"
-                onChange={handleFileChange}
-                style={{ display: 'none' }}
-                aria-label="Upload resume file"
-              />
-            </div>
-          </div>
+          </>
         )}
 
         {/* ── LOADING ── */}

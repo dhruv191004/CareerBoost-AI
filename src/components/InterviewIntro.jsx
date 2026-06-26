@@ -132,14 +132,57 @@ export default function InterviewIntro({ darkMode, prefilled }) {
     setLoading(true)
     setOutput('')
     setTimeout(() => {
-      const projectLine = project.trim()
-        ? ` One of my recent highlights is ${project.trim()}, which gave me strong hands-on experience in delivering end-to-end solutions.`
+      // ── Sanitize inputs ──────────────────────────────────────
+      // Capitalize each word of name (e.g. "dhruv thakkar" → "Dhruv Thakkar")
+      const cleanName = name.trim()
+        .split(/\s+/)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ')
+
+      // Title-case the role (e.g. "frountend developer" → "Frountend Developer")
+      const cleanRole = role.trim()
+        .split(/\s+/)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ')
+
+      // Clean skills: normalize spaces around commas, title-case each
+      const cleanSkills = skills.trim()
+        .split(/\s*,\s*/)
+        .filter(s => s.trim().length > 0)
+        .map(s => s.trim()
+          .split(/\s+/)
+          .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ')
+        )
+        .join(', ')
+
+      // Normalize experience: "6 month" → "6 months", "1 year" stays "1 year"
+      let cleanExp = experience.trim()
+      cleanExp = cleanExp.replace(/\b(\d+)\s+month\b(?!s)/i, '$1 months')
+      cleanExp = cleanExp.replace(/\b(\d+)\s+year\b(?!s)/i, (m, n) => n === '1' ? '1 year' : `${n} years`)
+
+      // ── Professional multi-paragraph template ─────────────────
+      const projectSentence = project.trim()
+        ? ` A recent project I am particularly proud of is ${project.trim()}, where I built and delivered a complete solution end-to-end — strengthening my ability to take ownership and drive results.`
         : ''
-      setOutput(
-        `Hi, my name is ${name.trim()}, and I am a ${role.trim()} with ${experience.trim()} of experience. I specialize in ${skills.trim()}, and I enjoy building products that solve real-world problems.${projectLine} I am always eager to learn, collaborate, and grow — and I believe this role aligns perfectly with both my skills and my career goals. I am excited about this opportunity and would love to contribute to your team.`
-      )
+
+      const result =
+        `Good ${getTimeOfDay()}, I'm ${cleanName} — a ${cleanRole} with ${cleanExp} of hands-on experience crafting responsive, user-focused web applications. ` +
+        `My core expertise spans ${cleanSkills}, and I am passionate about writing clean, maintainable code that solves real problems at scale.` +
+        `${projectSentence} ` +
+        `Throughout my career, I have developed a strong foundation in translating complex requirements into intuitive products, collaborating closely with cross-functional teams, and continuously raising the bar on quality. ` +
+        `I am genuinely excited about this opportunity — the role aligns closely with both my technical strengths and my long-term career goals, and I look forward to contributing meaningfully to your team from day one.`
+
+      setOutput(result)
       setLoading(false)
     }, 1000)
+  }
+
+  function getTimeOfDay() {
+    const h = new Date().getHours()
+    if (h < 12) return 'morning'
+    if (h < 17) return 'afternoon'
+    return 'evening'
   }
 
   const handleCopy = () => {
@@ -166,7 +209,7 @@ export default function InterviewIntro({ darkMode, prefilled }) {
 
   return (
     <section style={{ background: cardBg, border: `1px solid ${cardBorder}`, borderRadius: 16, overflow: 'hidden' }}>
-      <div style={{ padding: '24px 28px 20px' }}>
+      <div style={{ padding: 'clamp(16px,4vw,24px) clamp(16px,5vw,28px) 20px' }}>
         <div className="flex items-center gap-3">
           <div style={{ width: 40, height: 40, borderRadius: 10, background: iconBg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -182,11 +225,10 @@ export default function InterviewIntro({ darkMode, prefilled }) {
           </div>
         </div>
       </div>
-
       <div style={{ height: 1, background: dividerColor }} />
-
-      <div style={{ padding: '24px 28px 28px', display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div style={{ padding: 'clamp(16px,4vw,24px) clamp(16px,5vw,28px) clamp(20px,4vw,28px)', display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div className="ii-grid">
+          <style>{`.ii-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } @media(max-width:480px){ .ii-grid { grid-template-columns: 1fr; } } .ii-full { grid-column: 1 / -1; } @media(max-width:480px){ .ii-full { grid-column: 1; } }`}</style>
           <div>
             <FieldLabel htmlFor="ii-name" darkMode={darkMode}>Full Name</FieldLabel>
             <TextInput id="ii-name" placeholder="e.g. Dhruv Thakkar" value={name} onChange={setName} darkMode={darkMode} highlighted={highlighted.name} />
@@ -203,7 +245,7 @@ export default function InterviewIntro({ darkMode, prefilled }) {
             <FieldLabel htmlFor="ii-skills" darkMode={darkMode}>Key Skills</FieldLabel>
             <TextInput id="ii-skills" placeholder="e.g. React, JavaScript, CSS" value={skills} onChange={setSkills} darkMode={darkMode} highlighted={highlighted.skills} />
           </div>
-          <div style={{ gridColumn: '1 / -1' }}>
+          <div className="ii-full">
             <FieldLabel htmlFor="ii-project" darkMode={darkMode} optional>Notable Project</FieldLabel>
             <TextInput id="ii-project" placeholder="e.g. CareerBoost AI — a 4-in-1 career toolkit" value={project} onChange={setProject} darkMode={darkMode} highlighted={highlighted.project} />
           </div>

@@ -171,7 +171,7 @@ export default function CoverLetter({ darkMode, prefilled }) {
 
   return (
     <section style={{ background: cardBg, border: `1px solid ${cardBorder}`, borderRadius: 16, overflow: 'hidden' }}>
-      <div style={{ padding: '24px 28px 20px' }}>
+      <div style={{ padding: 'clamp(16px,4vw,24px) clamp(16px,5vw,28px) 20px' }}>
         <div className="flex items-center gap-3">
           <div style={{ width: 40, height: 40, borderRadius: 10, background: iconBg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -180,19 +180,13 @@ export default function CoverLetter({ darkMode, prefilled }) {
             </svg>
           </div>
           <div>
-            <h2 style={{ fontSize: '1.0625rem', fontWeight: 700, color: titleColor, lineHeight: 1.2 }}>
-              Cover Letter Generator
-            </h2>
-            <p style={{ fontSize: '0.8125rem', color: subtitleColor, marginTop: 2 }}>
-              Craft a compelling intro paragraph for any job
-            </p>
+            <h2 style={{ fontSize: '1.0625rem', fontWeight: 700, color: titleColor, lineHeight: 1.2 }}>Cover Letter Generator</h2>
+            <p style={{ fontSize: '0.8125rem', color: subtitleColor, marginTop: 2 }}>Craft a compelling intro paragraph for any job</p>
           </div>
         </div>
       </div>
-
       <div style={{ height: 1, background: dividerColor }} />
-
-      <div style={{ padding: '24px 28px 28px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div style={{ padding: 'clamp(16px,4vw,24px) clamp(16px,5vw,28px) clamp(20px,4vw,28px)', display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
             <FieldLabel htmlFor="cl-company" darkMode={darkMode}>Company Name</FieldLabel>
